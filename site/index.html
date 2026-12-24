@@ -20,10 +20,10 @@
 <footer>Research Agents · Topic 10 · <a href="https://github.com/Shan-2hub/ResearchAgents">Source, tests and traces</a></footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);const esc=s=>String(s??'—').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const $=id=>document.getElementById(id);const API_BASE=location.hostname.endsWith('vercel.app')?'https://research-agents-live.onrender.com':'';const esc=s=>String(s??'—').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 $('go').onclick=async()=>{const question=$('q').value.trim();if(question.length<8){$('status').textContent='Enter at least 8 characters.';return}
 $('go').disabled=true;$('status').textContent='Running planning, source scoring and citation checks…';
-try{const r=await fetch('/api/research',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Request failed');
+try{const r=await fetch(API_BASE+'/api/research',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Request failed');
 const m=d.metrics;$('metrics').innerHTML=[['Queries',m.queries],['Covered',m.covered_queries+'/'+m.queries],['Evidence spans',m.spans],['Citation failures',m.citation_failures]].map(([k,v])=>'<div class="metric"><b>'+esc(v)+'</b><small>'+k+'</small></div>').join('');
 $('coverage').textContent=JSON.stringify(d.coverage.after_gap_requery,null,2);$('scores').textContent=(d.source_scores||[]).map(x=>x.source_id+' | '+x.title+' | score '+x.quality_score+' | authority '+x.authority+' | recency '+x.recency+' | independence '+x.independence).join('\n');
 $('conflicts').textContent=JSON.stringify(d.contradictions,null,2);$('brief').textContent=d.brief_markdown;$('results').style.display='block';$('status').textContent='Complete · '+m.citation_failures+' citation failures · '+Number(m.wall_time_seconds).toFixed(3)+'s';$('results').scrollIntoView({behavior:'smooth'});

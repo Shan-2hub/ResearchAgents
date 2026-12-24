@@ -1,0 +1,44 @@
+name: Topic 10 validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Restore complete source project
+        run: python unpack_bundle.py
+      - name: Install dependencies
+        working-directory: Topic10_Research_Agents
+        run: python -m pip install -r requirements.txt
+      - name: Run automated tests
+        working-directory: Topic10_Research_Agents
+        run: python -m pytest -q
+      - name: Verify normal citations
+        working-directory: Topic10_Research_Agents
+        run: python verify_citations.py
+      - name: Verify deliberate broken-citation rejection
+        working-directory: Topic10_Research_Agents
+        run: python broken_citation_demo.py
+      - name: Run 15-trial benchmark
+        working-directory: Topic10_Research_Agents
+        run: python benchmark.py
+      - name: Upload execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: topic10-research-agent-evidence
+          path: |
+            Topic10_Research_Agents/evidence/
+            Topic10_Research_Agents/traces/

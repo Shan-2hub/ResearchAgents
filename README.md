@@ -1,6 +1,6 @@
 # Topic 10 — Research Agents
 
-Complete Topic 10 assessment implementation. The source project is packaged in `bundle/Topic10_Research_Agents_Complete.zip.b64` so the entire reproducible project can be restored from this public repository.
+Complete Topic 10 assessment implementation. The complete source project is stored in this public repository as a compressed XZ archive split into text-safe parts under `bundle_parts/`. Restore the full project with the included extraction script.
 
 ## Restore the source project
 
@@ -19,6 +19,8 @@ python broken_citation_demo.py
 python benchmark.py
 ```
 
+The bundle restoration script concatenates all `bundle_parts/part_*.txt` files, decodes the archive, and checks archive paths before extraction.
+
 ## Assessment coverage
 
 - Query planning: 5 sub-queries, coverage tracking and one gap re-query pass.
@@ -31,12 +33,14 @@ python benchmark.py
 
 ## Validation scope
 
-The recorded run reports 21 passing tests, 5/5 query coverage, 0 citation failures, one controlled fixture contradiction and 15/15 benchmark runs resolved (100%). The corpus and benchmark are synthetic/offline fixtures, not live-web research. The live HTTP fetcher is implemented, but a real external-source crawl was not part of this validation. The $0 API cost excludes hosting, compute, human review and engineering time.
+The recorded local run reports 21 passing tests, 5/5 query coverage, 0 citation failures, one controlled fixture contradiction and 15/15 benchmark runs resolved (100%). The corpus and benchmark are synthetic/offline fixtures, not live-web research. The live HTTP fetcher is implemented, but a real external-source crawl was not part of this validation. The $0 API cost excludes hosting, compute, human review and engineering time.
 
-## Project files
+## Continuous integration
 
-After running `python unpack_bundle.py`, the full source tree is extracted under `Topic10_Research_Agents/`. See its README for detailed setup, task-by-task instructions and the 300-word reflection.
+GitHub Actions runs source restoration, pytest, normal citation verification, the deliberate broken-citation test, and the 15-trial benchmark for pushes and pull requests to `main`. Evidence and trace folders are uploaded as a workflow artifact.
 
 ## Read-only showcase
 
-A static, read-only overview is published separately from the research agent. It does not expose arbitrary code execution or remote shell access.
+The static project overview is under `site/` and is deployed separately from the research agent. It does not expose remote code execution.
+
+Full source details, task-by-task instructions and the 300-word reflection are in `Topic10_Research_Agents/README.md` after restoration.

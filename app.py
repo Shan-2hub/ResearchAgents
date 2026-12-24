@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent
@@ -22,6 +23,11 @@ SITE_FILE = ROOT / "site" / "index.html"
 RUN_SLOTS = asyncio.Semaphore(2)
 app = FastAPI(title="Topic 10 Research Agent", version="1.0.0",
               description="Evidence-first research demo using a bundled offline corpus.")
+app.add_middleware(CORSMiddleware, allow_origins=[
+    "https://research-agents-showcase.vercel.app",
+    "https://research-agents-showcase-shan-2hubs-projects.vercel.app",
+    "https://research-agents-showcase-git-main-shan-2hubs-projects.vercel.app",
+], allow_credentials=False, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 class ResearchRequest(BaseModel):
     question: str = Field(min_length=8, max_length=500)

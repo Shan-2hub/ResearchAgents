@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1424"><title>Research Agents · Topic 10</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1424;--line:#263a54;--muted:#a9b9ce;--ink:#edf4ff;--cyan:#6bd9e7;--green:#7be0ad;--gold:#e9c17b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#16314e 0,transparent 42%),var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,Segoe UI,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:58px}.brand{font-weight:800}.links{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,65px);line-height:1.03;letter-spacing:-.045em;max-width:850px;margin:12px 0 18px}
+.lead{max-width:780px;color:#bdcada;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 40px}
+.btn{display:inline-block;padding:11px 16px;border:1px solid #36516d;border-radius:10px;background:#142740;color:var(--ink);font-weight:750}.primary{background:var(--cyan);color:#061420;border-color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:30px 0}.card{background:linear-gradient(155deg,#152a43,#101d30);border:1px solid var(--line);border-radius:16px;padding:19px}.value{font-size:26px;font-weight:850}.muted{color:var(--muted)}h2{font-size:23px;margin:44px 0 10px}
+.pipeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:19px 0}.step{background:#101e31;border:1px solid var(--line);border-radius:12px;padding:13px}.step b{color:var(--cyan);display:block;font-size:11px;margin-bottom:6px}
+.scenario{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px}.scenario:last-child{border:0}.tag{font-size:11px;color:var(--gold)}
+.notice{background:#2b2518;border-left:3px solid var(--gold);border-radius:8px;padding:14px 16px;color:#f4dfb3;margin-top:20px}
+footer{margin-top:52px;padding-top:19px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}nav{align-items:flex-start;flex-direction:column}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body><main class="wrap">
+<nav><div class="brand">⌕ Research Agents</div><div class="links"><a href="#pipeline">Pipeline</a><a href="#evidence">Evidence</a><a href="#limits">Scope</a><a href="https://github.com/Shan-2hub/ResearchAgents" target="_blank" rel="noreferrer">GitHub ↗</a></div></nav>
+<div class="eyebrow">Topic 10 · Agentic AI hands-on assessment</div>
+<h1>Research that shows its evidence.</h1>
+<p class="lead">An evidence-first research pipeline that decomposes questions, tracks coverage, acquires sources respectfully, scores quality, surfaces contradictions, and verifies every cited claim against a stable text span.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/Shan-2hub/ResearchAgents" target="_blank" rel="noreferrer">View public source repository ↗</a><a class="btn" href="#pipeline">Explore the pipeline</a></div>
+<section class="grid">
+<div class="card"><div class="eyebrow">Automated tests</div><div class="value">21 passed</div><div class="muted">Recorded local validation</div></div>
+<div class="card"><div class="eyebrow">Coverage</div><div class="value">5 / 5</div><div class="muted">After one gap re-query</div></div>
+<div class="card"><div class="eyebrow">Citation gate</div><div class="value">0 failures</div><div class="muted">Addressable span citations</div></div>
+<div class="card"><div class="eyebrow">Benchmark</div><div class="value">15 runs</div><div class="muted">100% on offline fixtures</div></div>
+</section>
+<h2 id="pipeline">Research pipeline</h2>
+<div class="pipeline">
+<div class="step"><b>01 · PLAN</b>Generate 4–6 sub-queries and define coverage needs.</div>
+<div class="step"><b>02 · FETCH</b>Check robots.txt, timeouts and host rate limits.</div>
+<div class="step"><b>03 · CHUNK</b>Clean documents and persist stable evidence spans.</div>
+<div class="step"><b>04 · TRIAGE</b>Score authority, recency and source independence.</div>
+<div class="step"><b>05 · COMPARE</b>Surface contradictory claims with both citations.</div>
+<div class="step"><b>06 · VERIFY</b>Fail the brief when a cited span is missing or unsupported.</div>
+</div>
+<h2 id="evidence">Assessment evidence</h2>
+<div class="card">
+<div class="scenario"><span>Offline corpus</span><span class="tag">50 documents</span></div>
+<div class="scenario"><span>Citable fixture sources</span><span class="tag">5 sources · 20 spans</span></div>
+<div class="scenario"><span>Contradiction surfaced</span><span class="tag">1 controlled disagreement</span></div>
+<div class="scenario"><span>Adversarial review</span><span class="tag">3/5 unchanged · 2 qualified</span></div>
+<div class="scenario"><span>Deliberate broken citation</span><span class="tag">Rejected as expected</span></div>
+</div>
+<h2 id="limits">Scope and limitations</h2>
+<div class="notice"><b>Important:</b> The recorded benchmark uses a synthetic offline corpus and controlled fixture URLs, not live external sources. The live HTTP fetcher is implemented with robots checks, rate limiting, timeouts and a user agent, but no live external crawl was part of this validation. Source scores and citation support are deterministic heuristics, not proof of factual truth.</div>
+<p class="muted">The deployment is a read-only project showcase. It does not run arbitrary research queries or expose a remote shell. Run the actual Python research pipeline locally using the setup instructions in the repository README.</p>
+<footer>Topic 10 · Research Agents · <a href="https://github.com/Shan-2hub/ResearchAgents" target="_blank" rel="noreferrer">Source code, tests, traces and evidence on GitHub</a>.</footer>
+</main></body></html>
